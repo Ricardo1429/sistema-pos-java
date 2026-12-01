@@ -1,7 +1,17 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es" th:with="csrfWarm=${_csrf != null ? _csrf.token : null}">
+<html xmlns:th="http://thymeleaf.org" lang="es" th:with="csrfWarm=${_csrf != null ? _csrf.token : null}">
 <head th:replace="~{fragments/layout :: head('Iniciar sesión')}"></head>
 <body class="login-bg d-flex align-items-center justify-content-center py-4">
+
+<style>
+    .lp-btn{background:#E11D48;border:1px solid #E11D48;color:#fff;border-radius:.75rem;font-weight:700;min-height:44px;padding:.65rem 1.25rem;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:background .18s ease,transform .18s ease}
+    .lp-btn:hover{background:#BE123C;border-color:#BE123C;color:#fff;transform:translateY(-1px)}
+    .lp-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+    @media (prefers-reduced-motion:reduce){
+        .lp-btn{transition:none}
+        .lp-btn:hover{transform:none}
+    }
+</style>
 
 <div class="container">
     <div class="row justify-content-center">
@@ -13,7 +23,7 @@
                         <div class="d-inline-flex align-items-center justify-content-center rounded-4"
                              style="width:56px;height:56px;background:rgba(225,29,72,.12);border:1px solid rgba(225,29,72,.32)">
                             <svg width="32" height="32" viewBox="0 0 100 100" fill="none"
-                                 xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RestoBar POS">
+                                 xmlns="http://w3.org" role="img" aria-label="RestoBar POS">
                                 <path d="M18 22H82L50 58L18 22Z" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/>
                                 <path d="M27 32H73L50 58L27 32Z" fill="#E11D48" fill-opacity="0.9"/>
                                 <path d="M43 16V34C43 37.866 46.134 41 50 41C53.866 41 57 37.866 57 34V16" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
@@ -49,6 +59,12 @@
                 </div>
 
                 <div class="col-12 col-lg-6 login-panel">
+                    <div class="mb-4">
+                        <a class="btn lp-btn" th:href="@{/}">
+                            <i class="bi bi-arrow-left me-2" aria-hidden="true"></i>Volver al inicio
+                        </a>
+                    </div>
+
                     <h2 class="h5 fw-bold mb-1 text-white">Iniciar sesión</h2>
                     <p class="text-secondary small mb-4">Ingresa con tu usuario asignado.</p>
 
@@ -123,14 +139,11 @@
                                         <span class="badge text-bg-secondary">SUPERVISOR</span>
                                     </li>
                                 </ul>
-                                <p class="small text-secondary mb-0">
-                                    Contraseña por defecto: la definida en <code>SEED_PASSWORD</code>.
-                                </p>
                             </div>
                         </div>
                     </div>
-                </div>
 
+                </div>
             </div>
         </div>
     </div>
@@ -138,30 +151,15 @@
 
 <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
 <script>
-    (function () {
-        var boton = document.getElementById('togglePassword');
-        var campo = document.getElementById('password');
-        if (!boton || !campo) return;
-
-        boton.addEventListener('click', function () {
-            var visible = campo.type === 'password';
-            campo.type = visible ? 'text' : 'password';
-            var icono = boton.querySelector('i');
-            if (icono) {
-                icono.classList.toggle('bi-eye', !visible);
-                icono.classList.toggle('bi-eye-slash', visible);
-            }
-            boton.setAttribute('aria-label', visible ? 'Ocultar contraseña' : 'Mostrar contraseña');
-            boton.setAttribute('aria-pressed', visible ? 'true' : 'false');
-        });
-    })();
-
-    (function () {
-        var aviso = document.getElementById('logoutOk');
-        if (aviso) {
-            setTimeout(function () { aviso.classList.add('d-none'); }, 5000);
-        }
-    })();
+    document.getElementById('togglePassword')?.addEventListener('click', function () {
+        const input = document.getElementById('password');
+        const icon = this.querySelector('i');
+        const isPassword = input.type === 'password';
+        input.type = isPassword ? 'text' : 'password';
+        this.setAttribute('aria-pressed', String(isPassword));
+        icon.classList.toggle('bi-eye', !isPassword);
+        icon.classList.toggle('bi-eye-slash', isPassword);
+    });
 </script>
 </body>
 </html>

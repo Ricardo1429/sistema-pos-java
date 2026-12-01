@@ -1,58 +1,123 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" lang="es">
+<html xmlns:th="http://thymeleaf.org" lang="es">
 <head th:replace="~{fragments/layout :: head('Inicio')}"></head>
-<body class="login-bg d-flex flex-column min-vh-100">
+<body class="login-bg lp-page d-flex flex-column min-vh-100">
 
-<header class="container d-flex align-items-center justify-content-between gap-3 py-3">
-    <span class="h4 fw-bold mb-0 text-white">RestoBar POS</span>
-    <a class="btn login-btn" th:href="@{/login}">Iniciar sesión</a>
-</header>
+<style>
+    .lp-page{color:#F8FAFC}
+    .lp-header{border-bottom:1px solid rgba(148,163,184,.16);background:rgba(15,23,42,.55);backdrop-filter:blur(14px)}
+    .lp-header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:72px}
+    .lp-brand{display:inline-flex;align-items:center;gap:.75rem;color:#F8FAFC;text-decoration:none;font-weight:800;letter-spacing:-.02em}
+    .lp-brand-mark{width:38px;height:38px;display:grid;place-items:center;border-radius:.75rem;background:rgba(225,29,72,.12);border:1px solid rgba(225,29,72,.32)}
+    .lp-chip{border:1px solid rgba(148,163,184,.22);color:#CBD5E1;border-radius:999px;padding:.4rem .85rem;font-size:.8rem}
+    .lp-dot{width:6px;height:6px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.18)}
+    .lp-btn{background:#E11D48;border:1px solid #E11D48;color:#fff;border-radius:.75rem;font-weight:700;min-height:44px;padding:.65rem 1.25rem;transition:background .18s ease,transform .18s ease}
+    .lp-btn:hover{background:#BE123C;transform:translateY(-1px)}
+    .lp-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+    .lp-main{flex:1;display:flex;flex-direction:column;justify-content:center}
+    .lp-eyebrow{letter-spacing:.18em;text-transform:uppercase;font-size:.75rem;color:#94A3B8;font-weight:700}
+    .lp-logo{width:96px;height:96px;display:grid;place-items:center;border-radius:1.5rem;background:rgba(225,29,72,.10);border:1px solid rgba(225,29,72,.28);box-shadow:0 0 0 12px rgba(225,29,72,.05),0 24px 60px rgba(0,0,0,.35)}
+    .lp-title{font-size:clamp(2.25rem,5vw,3.5rem);font-weight:800;letter-spacing:-.045em;line-height:1.05}
+    .lp-accent{color:#E11D48}
+    .lp-subtitle{color:#CBD5E1;max-width:44rem;font-size:1.05rem;line-height:1.6}
+    .lp-card{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:rgba(15,23,42,.42);border:1px solid rgba(148,163,184,.16);border-radius:1rem;padding:1.5rem;backdrop-filter:blur(10px);transition:border-color .18s ease,transform .18s ease}
+    .lp-card:hover{border-color:rgba(225,29,72,.45);transform:translateY(-3px)}
+    .lp-card-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:.85rem;background:rgba(225,29,72,.12);color:#FB7185;font-size:1.35rem}
+    .lp-footer{border-top:1px solid rgba(148,163,184,.16);background:rgba(2,6,23,.45);color:#94A3B8}
+    .lp-footer a{color:#CBD5E1;text-decoration:none;font-weight:600}
+    .lp-footer a:hover{color:#F8FAFC}
+    @media (max-width:575.98px){
+        .lp-header-inner{min-height:64px}
+        .lp-chip{display:none}
+        .lp-logo{width:76px;height:76px}
+    }
+    @media (prefers-reduced-motion:reduce){
+        .lp-btn,.lp-card{transition:none}
+        .lp-btn:hover,.lp-card:hover{transform:none}
+    }
+</style>
 
-<main class="container flex-grow-1 d-flex align-items-center justify-content-center py-4">
-    <div class="col-12 col-xl-10">
-        <div class="login-shell">
-            <div class="login-hero p-5">
-                <div class="d-flex align-items-center gap-3 mb-3">
-                    <div class="d-inline-flex align-items-center justify-content-center rounded-4"
-                         style="width:56px;height:56px;background:rgba(225,29,72,.12);border:1px solid rgba(225,29,72,.32)">
-                        <svg width="32" height="32" viewBox="0 0 100 100" fill="none"
-                             xmlns="http://www.w3.org/2000/svg" role="img" aria-label="RestoBar POS">
-                            <path d="M18 22H82L50 58L18 22Z" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/>
-                            <path d="M27 32H73L50 58L27 32Z" fill="#E11D48" fill-opacity="0.9"/>
-                            <path d="M43 16V34C43 37.866 46.134 41 50 41C53.866 41 57 37.866 57 34V16" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
-                            <line x1="50" y1="16" x2="50" y2="33" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
-                            <circle cx="50" cy="49" r="4" fill="#F8FAFC"/>
-                            <line x1="50" y1="58" x2="50" y2="82" stroke="#F8FAFC" stroke-width="6" stroke-linecap="round"/>
-                            <path d="M32 82H68" stroke="#F8FAFC" stroke-width="6" stroke-linecap="round"/>
-                            <path d="M26 88H74" stroke="#E11D48" stroke-width="4" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <h1 class="fw-bold mb-0" style="font-size:2rem;letter-spacing:-0.02em">
-                        <span class="text-white">RestoBar</span> <span style="color:#E11D48">POS</span>
-                    </h1>
-                </div>
-                <p class="text-secondary mb-4">Sistema de Punto de Venta para tu local.</p>
-
-                <div class="d-flex flex-column gap-2 mt-2">
-                    <div class="login-feature">
-                        <i class="bi bi-grid-3x3-gap" aria-hidden="true"></i>
-                        <span>Mesas y sala siempre bajo control</span>
-                    </div>
-                    <div class="login-feature">
-                        <i class="bi bi-receipt" aria-hidden="true"></i>
-                        <span>Órdenes y cobros en un solo flujo</span>
-                    </div>
-                    <div class="login-feature">
-                        <i class="bi bi-fire" aria-hidden="true"></i>
-                        <span>Cocina y barra sincronizadas</span>
-                    </div>
-                </div>
-
-                <p class="small mt-5 mb-0">Uso interno · Acceso restringido</p>
-            </div>
+<header class="lp-header">
+    <div class="container lp-header-inner">
+        <a class="lp-brand" th:href="@{/}">
+            <span class="lp-brand-mark">
+                <svg width="22" height="22" viewBox="0 0 100 100" fill="none"
+                     xmlns="http://w3.org" role="img" aria-label="RestoBar POS">
+                    <path d="M18 22H82L50 58L18 22Z" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/>
+                    <path d="M27 32H73L50 58L27 32Z" fill="#E11D48" fill-opacity="0.9"/>
+                    <path d="M43 16V34C43 37.866 46.134 41 50 41C53.866 41 57 37.866 57 34V16" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
+                    <line x1="50" y1="16" x2="50" y2="33" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="50" cy="49" r="4" fill="#F8FAFC"/>
+                    <line x1="50" y1="58" x2="50" y2="82" stroke="#F8FAFC" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M32 82H68" stroke="#F8FAFC" stroke-width="6" stroke-linecap="round"/>
+                    <path d="M26 88H74" stroke="#E11D48" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+            </span>RestoBar POS
+        </a>
+        <div class="d-flex align-items-center gap-3">
+            <span class="lp-chip d-inline-flex align-items-center gap-2">
+                <span class="lp-dot" aria-hidden="true"></span>Acceso interno
+            </span>
+            <a class="btn lp-btn" th:href="@{/login}">Iniciar sesión</a>
         </div>
     </div>
+</header>
+
+<main class="container lp-main py-5">
+    <div class="text-center mx-auto">
+        <p class="lp-eyebrow mb-4">PUNTO DE VENTA PARA RESTAURANTES</p>
+        <div class="lp-logo mx-auto mb-4" role="img" aria-label="RestoBar POS">
+            <svg width="52" height="52" viewBox="0 0 100 100" fill="none"
+                 xmlns="http://w3.org" aria-hidden="true">
+                <path d="M18 22H82L50 58L18 22Z" stroke="#F8FAFC" stroke-width="6" stroke-linejoin="round"/>
+                <path d="M27 32H73L50 58L27 32Z" fill="#E11D48" fill-opacity="0.9"/>
+                <path d="M43 16V34C43 37.866 46.134 41 50 41C53.866 41 57 37.866 57 34V16" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
+                <line x1="50" y1="16" x2="50" y2="33" stroke="#F8FAFC" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="50" cy="49" r="4" fill="#F8FAFC"/>
+                <line x1="50" y1="58" x2="50" y2="82" stroke="#F8FAFC" stroke-width="6" stroke-linecap="round"/>
+                <path d="M32 82H68" stroke="#F8FAFC" stroke-width="6" stroke-linecap="round"/>
+                <path d="M26 88H74" stroke="#E11D48" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+        </div>
+        <h1 class="lp-title mb-3">RestoBar <span class="lp-accent">POS</span></h1>
+        <p class="lp-subtitle mx-auto mb-4">Sistema de Punto de Venta para tu local.</p>
+        <a class="btn btn-lg lp-btn px-4" th:href="@{/login}">Iniciar sesión <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i></a>
+    </div>
+
+    <section class="lp-features">
+        <div class="row g-3 g-md-4 justify-content-center mt-5">
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="lp-card">
+                    <div class="lp-card-icon mb-3"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i></div>
+                    <h2 class="h6 fw-bold mb-2">Mesas y sala</h2>
+                    <p class="small text-secondary mb-0">Estado de cada mesa y zona del local en tiempo real.</p>
+                </article>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="lp-card">
+                    <div class="lp-card-icon mb-3"><i class="bi bi-receipt" aria-hidden="true"></i></div>
+                    <h2 class="h6 fw-bold mb-2">Órdenes y cobros</h2>
+                    <p class="small text-secondary mb-0">Toma de pedidos, cuentas y cobros en un solo flujo.</p>
+                </article>
+            </div>
+            <div class="col-12 col-md-6 col-lg-4">
+                <article class="lp-card">
+                    <div class="lp-card-icon mb-3"><i class="bi bi-fire" aria-hidden="true"></i></div>
+                    <h2 class="h6 fw-bold mb-2">Cocina y barra</h2>
+                    <p class="small text-secondary mb-0">Comandas sincronizadas entre cocina, barra y sala.</p>
+                </article>
+            </div>
+        </div>
+    </section>
 </main>
+
+<footer class="lp-footer py-3">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 small">
+        <span>© 2026 RestoBar POS</span>
+        <span>Uso interno · Acceso restringido</span>
+        <a th:href="@{/login}">Acceder al POS</a>
+    </div>
+</footer>
 
 <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
 </body>

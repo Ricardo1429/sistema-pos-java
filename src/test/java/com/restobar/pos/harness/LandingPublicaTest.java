@@ -31,7 +31,10 @@ class LandingPublicaTest {
                 .andExpect(content().string(containsString("RestoBar POS")))
                 .andExpect(content().string(containsString("Iniciar sesión")))
                 .andExpect(content().string(containsString("/login")))
-                .andExpect(content().string(not(containsString("Resumen del día"))));
+                .andExpect(content().string(not(containsString("Resumen del día"))))
+                .andExpect(content().string(containsString("lp-header")))
+                .andExpect(content().string(containsString("lp-logo")))
+                .andExpect(content().string(containsString("lp-footer")));
     }
 
     @Test
