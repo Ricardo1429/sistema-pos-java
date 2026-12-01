@@ -13,6 +13,8 @@ import com.restobar.pos.repository.OrdenRepository;
 import com.restobar.pos.repository.ProductoRepository;
 import com.restobar.pos.repository.TicketVentaRepository;
 import com.restobar.pos.repository.TurnoCajaRepository;
+import org.springframework.security.authentication.AnonymousAuthenticationToken;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
@@ -46,7 +48,11 @@ public class DashboardController {
 
     @GetMapping("/")
     @Transactional(readOnly = true)
-    public String index(Model model) {
+    public String index(Model model, Authentication authentication) {
+        if (authentication == null || authentication instanceof AnonymousAuthenticationToken) {
+            return "landing";
+        }
+
         List<Mesa> mesas = mesaRepository.findAllByOrderByNumeroAsc();
 
         List<TicketVenta> ticketsHoy = ticketVentaRepository.findAll().stream()
