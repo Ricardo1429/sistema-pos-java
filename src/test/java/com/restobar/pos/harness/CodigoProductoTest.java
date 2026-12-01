@@ -22,9 +22,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
  * Contrato del código de producto serial: se genera automáticamente para productos
  * nuevos sin código, se respeta si el usuario lo escribe y no se regenera al editar.
  *
- * <p>Se sobre la configuración de test existente (H2 en memoria, perfil test y
- * DataSeeder con P001..P020). Cada caso usa nombres y códigos únicos para no colisionar
- * con el seed ni con los demás tests del harness que comparten el contexto.</p>
+ * <p>Se sobre la configuración de test existente (H2 en memoria y perfil test). El
+ * catálogo arranca vacío, así que el primer producto sin código recibe P001; en general
+ * se asigna el siguiente libre de la serie Pnnn. Cada caso usa nombres y códigos únicos
+ * para no colisionar con los demás tests del harness que comparten el contexto.</p>
  */
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -43,6 +44,16 @@ class CodigoProductoTest {
     void guardarProductoNuevoSinCodigo_generaCodigoSerieUnicoYContinuo() throws Exception {
         String nombre = "Producto serial " + sufijoUnico();
         long cantidadAntes = productoRepository.count();
+        int numero = productoRepository.findAll().stream()
+                .map(Producto::getCodigo)
+                .filter(codigo -> codigo != null && codigo.matches("P\\d{3}"))
+                .mapToInt(codigo -> Integer.parseInt(codigo.substring(1)))
+                .max()
+                .orElse(0) + 1;
+        String codigoEsperado;
+        do {
+            codigoEsperado = String.format("P%03d", numero++);
+        } while (productoRepository.existsByCodigo(codigoEsperado));
 
         mockMvc.perform(post("/menu/guardar")
                         .with(csrf())
@@ -57,9 +68,9 @@ class CodigoProductoTest {
         assertThat(codigo).as("El código generado debe seguir la serie Pnnn").matches("P\\d{3}");
         assertThat(codigo.length()).as("El código debe caber en la columna de 40 caracteres")
                 .isLessThanOrEqualTo(40);
-        assertThat(Integer.parseInt(codigo.substring(1)))
-                .as("Debe continuar la serie sembrada hasta P020")
-                .isGreaterThanOrEqualTo(21);
+        assertThat(codigo)
+                .as("Debe asignar el siguiente libre de la serie Pnnn (P001 con catálogo vacío)")
+                .isEqualTo(codigoEsperado);
         assertThat(productoRepository.count()).isEqualTo(cantidadAntes + 1);
         assertThat(productoRepository.findAll().stream()
                 .filter(producto -> codigo.equals(producto.getCodigo()))
